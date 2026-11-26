@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Storyboard x:Key="BustFlashStoryboard">
+        <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                        To="#E74C3C"
+                        Duration="0:0:0.15"
+                        AutoReverse="True" />
+    </Storyboard>
+    <Storyboard x:Key="CheckoutPulseStoryboard">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                         From="1"
+                         To="0.65"
+                         Duration="0:0:0.2"
+                         AutoReverse="True" />
+    </Storyboard>
+</ResourceDictionary>

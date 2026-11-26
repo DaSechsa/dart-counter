@@ -1,0 +1,57 @@
+﻿<ui:FluentWindow x:Class="DartCounter.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:views="clr-namespace:DartCounter.App.Views"
+        xmlns:conv="clr-namespace:DartCounter.App.Converters"
+        Title="Dart Counter"
+        Height="780"
+        Width="1120"
+        MinHeight="640"
+        MinWidth="920"
+        WindowStartupLocation="CenterScreen"
+        WindowBackdropType="Mica"
+        ExtendsContentIntoTitleBar="True"
+        Background="{StaticResource BrushBackground}"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <ui:FluentWindow.Resources>
+        <conv:AppPageToVisibilityConverter x:Key="PageVis" />
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0"
+                     Title="Dart Counter"
+                     ShowMinimize="True"
+                     ShowMaximize="True"
+                     ShowClose="True" />
+
+        <Viewbox Grid.Row="1"
+                 Stretch="Uniform"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch">
+            <!-- Fixed design canvas: scales uniformly when window is maximized (1080×700 ≈ default client area). -->
+            <Grid Width="1080" Height="700" Margin="20">
+                <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Home}">
+                    <views:HomeView />
+                </Grid>
+
+                <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Setup}">
+                    <views:SetupView DataContext="{Binding Setup}" />
+                </Grid>
+
+                <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Match}">
+                    <views:MatchView DataContext="{Binding Match}" />
+                </Grid>
+
+                <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Stats}">
+                    <views:StatsView DataContext="{Binding Stats}" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DartCounter.App/DartCounter.App.csproj" />
+    <Project Path="src/DartCounter.Core/DartCounter.Core.csproj" />
+    <Project Path="src/DartCounter.BotSim/DartCounter.BotSim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DartCounter.Core.Tests/DartCounter.Core.Tests.csproj" />
+  </Folder>
+</Solution>
